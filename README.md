@@ -32,7 +32,44 @@ pensado para una familia o un grupo de amigos que comparten una biblioteca
    (puede ser la misma que Radarr/Sonarr).
 3. Una cuenta de **Telegram**.
 
-Tiempo estimado: 15 minutos.
+Tiempo estimado: 15 minutos (con lo anterior ya funcionando).
+
+### El setup esperado
+
+viciarr es solo la parte de Telegram. Todo lo demás tiene que estar armado antes:
+
+```
+Telegram ──▶ viciarr ──▶ Radarr / Sonarr ──▶ Prowlarr (indexadores) ── busca la versión
+                              │
+                              └──▶ qBittorrent ── la descarga
+                              │
+                              └──▶ mueve el archivo a la biblioteca ──▶ Jellyfin / Plex / Emby
+                                                         │
+                                                Bazarr ──┘ (subtítulos, opcional)
+```
+
+- **Radarr** (películas) y **Sonarr** (series) deciden qué versión bajar según el perfil
+  de calidad, se la pasan al cliente de descargas y, cuando termina, la mueven a la
+  carpeta de la biblioteca.
+- **Indexadores**: de dónde salen las versiones. Lo más cómodo es **Prowlarr**, que los
+  carga una vez y los sincroniza con Radarr y Sonarr.
+- **Cliente de descargas**: configurado en Radarr y en Sonarr (Settings → Download
+  Clients). Cualquiera que soporten sirve; el orden de episodios del bot es solo para
+  qBittorrent.
+- **Carpeta raíz** en Radarr y Sonarr (Settings → Media Management), la misma que lee
+  tu servidor de medios.
+
+Si todavía no tienes esto, la [wiki de Servarr](https://wiki.servarr.com/) explica cómo
+instalar cada app, y las [guías de TRaSH](https://trash-guides.info/) explican cómo
+organizar carpetas y perfiles.
+
+**Con qué está probado**: todo en Docker con las imágenes de
+[linuxserver.io](https://www.linuxserver.io/), en la misma red de Docker que viciarr:
+Radarr 7.0, Sonarr 4.0, Prowlarr, qBittorrent 5.3 y Bazarr 1.6, con Jellyfin como
+servidor de medios. Versiones más viejas de Radarr/Sonarr no están probadas; la
+elección de idioma de audio necesita formatos personalizados (Radarr 4+, Sonarr 4+).
+Tampoco está probado con Plex, Emby ni otros clientes de descargas (el bot no les
+habla directamente, así que deberían funcionar).
 
 ---
 
