@@ -1,0 +1,23 @@
+# viciarr: pedir películas y series a Radarr/Sonarr desde Telegram.
+# Guía completa: README.md. Tus ajustes quedan en el volumen "viciarr-data".
+services:
+  viciarr:
+    image: ghcr.io/franmartiarena/viciarr:latest
+    container_name: viciarr
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - viciarr-data:/data
+    # Si Radarr/Sonarr corren en Docker en esta misma máquina, une viciarr a su red
+    # (descomenta y pon el nombre de esa red: `docker network ls`) y usa en .env
+    # direcciones como http://radarr:7878.
+    # networks:
+    #   - arr
+
+volumes:
+  viciarr-data:
+
+# networks:
+#   arr:
+#     external: true
+#     name: NOMBRE_DE_LA_RED
