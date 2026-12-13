@@ -1,7 +1,8 @@
 # viciarr
 
-Bot de Telegram para pedir películas y series a **Radarr** y **Sonarr** desde el chat,
-pensado para una familia o un grupo de amigos que comparten una biblioteca
+Bot de Telegram para pedir películas y series a **Radarr** y **Sonarr** desde el chat.
+Es para cualquiera que quiera descargar y ver las películas y series que quiera de forma
+rápida y fácil: solo o en familia, o con un grupo de amigos que comparten una biblioteca
 (Jellyfin, Plex, Emby…).
 
 - `/peli heat` → las opciones con sus pósters numerados → la ficha → **⬇️ Descargar**.
