@@ -1,7 +1,7 @@
 # viciarr
 
 Bot de Telegram para pedir películas y series a **Radarr** y **Sonarr** desde el chat.
-Es para cualquiera que quiera descargar y ver las películas y series que quiera de forma
+Es para cualquiera que quiera descargar y ver las películas y series de forma
 rápida y fácil: solo o en familia, o con un grupo de amigos que comparten una biblioteca
 (Jellyfin, Plex, Emby…).
 
