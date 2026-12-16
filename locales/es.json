@@ -5,6 +5,10 @@
   "app_not_responding": "⚠️ {app} no responde",
   "something_failed": "Algo falló, prueba de nuevo en un rato.",
 
+  "command_movie": "peli",
+  "command_series": "serie",
+  "command_downloads": "descargas",
+  "command_help": "ayuda",
   "cmd_movie": "Pedir una película",
   "cmd_series": "Pedir una serie",
   "cmd_downloads": "Qué se está descargando",
@@ -37,6 +41,8 @@
   "n_episodes": "{n} episodios",
   "n_episodes_paren": "({n} episodios)",
   "n_of_episodes": "({have}/{total} episodios)",
+  "season_short": "T{n}",
+  "date": "{d}/{m}/{y}",
   "season_n": "temporada {n}",
 
   "btn_cancel": "Cancelar",

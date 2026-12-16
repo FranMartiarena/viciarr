@@ -40,6 +40,11 @@ def t(key: str, **kwargs) -> str:
         return text
 
 
+def season_short(n: int) -> str:
+    """3 → 'T3' in Spanish, 'S3' in English."""
+    return t("season_short", n=n)
+
+
 def table(key: str) -> dict:
     """A dictionary from the locale (language names, etc.)."""
     value = _texts.get(key, {})

@@ -12,8 +12,9 @@ logging.basicConfig(format="%(asctime)s %(levelname)s %(name)s: %(message)s", le
 logging.getLogger("httpx").setLevel(logging.WARNING)
 log = logging.getLogger("viciarr")
 
-# Commands: Spanish names (the bot's first language) plus English aliases.
+# Spanish and English names always work; the menu shows the ones of the locale ("command_*").
 MOVIE, SERIES, DOWNLOADS = ["peli", "movie"], ["serie", "series"], ["descargas", "downloads"]
+HELP = ["ayuda", "help", "start"]
 
 
 async def cmd_id(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -43,11 +44,11 @@ async def cmd_help(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 async def set_commands(app: Application) -> None:
     commands = []
     if settings.APPS["movie"]["key"]:
-        commands.append(BotCommand("peli", t("cmd_movie")))
+        commands.append(BotCommand(t("command_movie"), t("cmd_movie")))
     if settings.APPS["series"]["key"]:
-        commands.append(BotCommand("serie", t("cmd_series")))
-    commands += [BotCommand("descargas", t("cmd_downloads")), BotCommand("config", t("cmd_config")),
-                 BotCommand("ayuda", t("cmd_help"))]
+        commands.append(BotCommand(t("command_series"), t("cmd_series")))
+    commands += [BotCommand(t("command_downloads"), t("cmd_downloads")), BotCommand("config", t("cmd_config")),
+                 BotCommand(t("command_help"), t("cmd_help"))]
     await app.bot.set_my_commands(commands)
 
 
@@ -55,10 +56,10 @@ def main() -> None:
     settings.check()
     app = Application.builder().token(settings.TELEGRAM_TOKEN).post_init(set_commands).build()
     app.add_handler(CommandHandler("id", cmd_id))
-    app.add_handler(CommandHandler(["ayuda", "help", "start"], cmd_help))
-    app.add_handler(CommandHandler(MOVIE, requests_flow.cmd_movie))
-    app.add_handler(CommandHandler(SERIES, requests_flow.cmd_series))
-    app.add_handler(CommandHandler(DOWNLOADS, requests_flow.cmd_downloads))
+    app.add_handler(CommandHandler([*HELP, t("command_help")], cmd_help))
+    app.add_handler(CommandHandler([*MOVIE, t("command_movie")], requests_flow.cmd_movie))
+    app.add_handler(CommandHandler([*SERIES, t("command_series")], requests_flow.cmd_series))
+    app.add_handler(CommandHandler([*DOWNLOADS, t("command_downloads")], requests_flow.cmd_downloads))
     app.add_handler(CommandHandler("config", config_menu.cmd_config))
     app.add_handler(CallbackQueryHandler(config_menu.on_button, pattern=r"^cfg:"))
     app.add_handler(CallbackQueryHandler(requests_flow.on_button))   # everything else

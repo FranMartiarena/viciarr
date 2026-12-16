@@ -13,7 +13,14 @@ esto, consultarlo.
 ## Idioma
 - Textos del bot en un JSON por idioma (`locales/es.json`, …). Primero español
   neutro (tú). El idioma se elige con `LANGUAGE`.
-- Guía (README) en español; la versión en inglés se agrega después.
+- Español e inglés (inglés agregado el 2026-12-16, v0.2.0). Sin `LANGUAGE`, el bot
+  habla español, para no cambiarle nada a quien ya lo usa.
+- `README.md` en inglés (portada de GitHub) y `README.es.md` en español. Una plantilla
+  de `.env` por idioma: `.env.example` (`LANGUAGE=en`) y `.env.example.es`
+  (`LANGUAGE=es`). `docker-compose.yml` único, en inglés. Al cambiar uno, cambiar el otro.
+- El menú muestra los comandos en el idioma elegido (`/peli` o `/movie`); los de los dos
+  idiomas funcionan siempre. Temporadas: T1 en español, S1 en inglés. Fechas:
+  31/12/2026 en español, 2026-12-31 en inglés.
 
 ## Acceso
 - Un grupo configurado: sus miembros lo usan en el grupo y por privado

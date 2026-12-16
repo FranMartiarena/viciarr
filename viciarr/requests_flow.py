@@ -28,7 +28,7 @@ from telegram import InlineKeyboardButton as Button, InlineKeyboardMarkup as Key
 from telegram.ext import ContextTypes
 
 from . import access, arr, settings, store
-from .i18n import language_name, subs_name, t
+from .i18n import language_name, season_short, subs_name, t
 
 log = logging.getLogger("viciarr.requests")
 
@@ -291,10 +291,10 @@ async def show(update: Update, context, token: str, i: int):
         extra, action = "", f"t:{token}:{i}"
     else:
         have, missing = await series_state(r)
-        extra = "\n\n" + (t("series_have", seasons=", ".join(f"T{n}" for n in have)) if have
+        extra = "\n\n" + (t("series_have", seasons=", ".join(season_short(n) for n in have)) if have
                           else t("series_have_waiting"))
         if missing:
-            extra += "\n" + t("series_missing", seasons=", ".join(f"T{n}" for n in sorted(missing)))
+            extra += "\n" + t("series_missing", seasons=", ".join(season_short(n) for n in sorted(missing)))
             action = f"t:{token}:{i}"
         else:
             extra += "\n" + t("series_complete_short")
@@ -326,7 +326,7 @@ async def seasons(update: Update, context, token: str, i: int):
         nums = sorted(s["seasonNumber"] for s in r.get("seasons", []) if s.get("seasonNumber", 0) > 0)
         rows = [[Button(t("btn_all_seasons"), callback_data=f"u:{token}:{i}:all")]]
         if len(nums) > 1:
-            rows += rows_of([Button(f"T{n}", callback_data=f"u:{token}:{i}:s{n}") for n in nums], 5)
+            rows += rows_of([Button(season_short(n), callback_data=f"u:{token}:{i}:s{n}") for n in nums], 5)
         question = t("pick_season")
     else:
         _, missing = await series_state(r)
@@ -362,7 +362,7 @@ async def tvmaze_seasons(context, token: str, r: dict) -> dict:
 
 
 def day(s: str | None) -> str:
-    return f"{s[8:10]}/{s[5:7]}/{s[:4]}" if s and len(s) >= 10 else ""
+    return t("date", y=s[:4], m=s[5:7], d=s[8:10]) if s and len(s) >= 10 else ""
 
 
 def strip_html(s: str | None) -> str:
@@ -386,7 +386,7 @@ async def season_info(update: Update, context, token: str, i: int, mode: str):
             _, missing = await series_state(r)
             head += " — " + t("all_missing")
             lines.append(t("missing_episodes", n=sum(missing.values()),
-                           seasons=", ".join(f"T{n} ({k})" for n, k in sorted(missing.items()))))
+                           seasons=", ".join(f"{season_short(n)} ({k})" for n, k in sorted(missing.items()))))
         else:
             head += " — " + t("all_seasons")
             total = sum(tv[n].get("episodeOrder") or 0 for n in nums if n in tv)

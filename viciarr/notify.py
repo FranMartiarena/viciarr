@@ -18,7 +18,7 @@ from telegram.error import TelegramError
 from telegram.ext import ContextTypes
 
 from . import arr, bazarr, qbit, settings, store
-from .i18n import subs_name, t, table
+from .i18n import season_short, subs_name, t, table
 
 log = logging.getLogger("viciarr.notify")
 
@@ -75,7 +75,7 @@ def drop_batch(context, kind: str, item_id: int) -> None:
 
 
 def episode_ranges(eps: list) -> str:
-    """[(6, 9), (6, 10), (6, 11), (6, 31)] -> 'T6 E09–E11, E31'"""
+    """[(6, 9), (6, 10), (6, 11), (6, 31)] -> 'S6 E09–E11, E31'"""
     by_season = {}
     for s, e in sorted(set(eps)):
         by_season.setdefault(s, []).append(e)
@@ -86,7 +86,7 @@ def episode_ranges(eps: list) -> str:
             if b != a + 1:
                 spans.append(f"E{start:02d}" + (f"–E{a:02d}" if a != start else ""))
                 start = b
-        parts.append(f"T{s} " + ", ".join(spans))
+        parts.append(season_short(s) + " " + ", ".join(spans))
     return "; ".join(parts)
 
 
@@ -115,7 +115,7 @@ async def start_text(kind: str, item_id: int, b: dict, queue: set) -> str:
     if kind == "movie":
         return t("started_movie", title=esc(b["title"])) + detail
     eps = [x["ep"] for x in g if x["ep"]]
-    seasons = ", ".join(f"T{s}" for s in sorted({s for s, _ in eps}))
+    seasons = ", ".join(season_short(s) for s in sorted({s for s, _ in eps}))
     n = len(b["grab"])
     text = t("started_series", title=esc(b["title"]),
              episodes=t("n_episodes", n=n) if n != 1 else t("one_episode"),
@@ -221,7 +221,7 @@ async def ready_series(series_id: int, ep_ids: list, chosen: str) -> tuple[str, 
     text = t("ready", title=f"<b>{esc(s['title'])}</b>" + (" " + t("n_episodes_paren", n=n) if n > 1 else ""))
     if n == 1:
         e = eps[0]
-        text += f"\nT{e['seasonNumber']}E{e['episodeNumber']:02d} {esc(e.get('title', ''))}"
+        text += f"\n{season_short(e['seasonNumber'])}E{e['episodeNumber']:02d} {esc(e.get('title', ''))}"
     if rating(s):
         text += f"\n{rating(s)}"
     f = next((e.get("episodeFile") for e in eps if e.get("episodeFile")), None)

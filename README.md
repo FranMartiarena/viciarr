@@ -1,101 +1,102 @@
 # viciarr
 
-Bot de Telegram para pedir películas y series a **Radarr** y **Sonarr** desde el chat.
-Es para cualquiera que quiera descargar y ver las películas y series de forma
-rápida y fácil: solo o en familia, o con un grupo de amigos que comparten una biblioteca
+**English** · [Español](README.es.md)
+
+A Telegram bot to request movies and series to **Radarr** and **Sonarr** from the chat.
+It is for anyone who wants to download and watch movies and series quickly and easily:
+on your own, with your family, or with a group of friends who share a library
 (Jellyfin, Plex, Emby…).
 
-- `/peli heat` → las opciones con sus pósters numerados → la ficha → **⬇️ Descargar**.
-- `/serie the bear` → todas las temporadas o una sola, con fechas y episodios de cada una.
-  Si la serie ya está, solo ofrece lo que falta.
-- Avisa cuando algo **empieza a descargarse** y cuando **ya está en la biblioteca**
-  (calidad, audio y puntaje), en el chat donde se pidió: lo pedido en el grupo se avisa
-  en el grupo y lo pedido por privado, solo a esa persona.
-- `/config`: cada persona elige su **idioma de audio** (original, o un orden como
-  "latino → inglés → original") y sus **subtítulos** (con Bazarr). El perfil de calidad
-  se cambia desde el chat.
-- **Cancelar pedido** durante 3 días, con confirmación.
-- Opcional: **Bazarr** (avisa cuando llegan los subtítulos que elegiste),
-  **qBittorrent** (los episodios se descargan en orden), **TVmaze** (datos de cada temporada).
+- `/movie heat` → the options with their posters, numbered → the details → **⬇️ Download**.
+- `/series the bear` → all the seasons or just one, with the dates and episodes of each.
+  If the series is already there, it only offers what is missing.
+- It tells you when something **starts downloading** and when it **is in the library**
+  (quality, audio and rating), in the chat where it was requested: group requests are
+  announced in the group, and private requests only to that person.
+- `/config`: each person chooses their **audio language** (original, or an order such as
+  "Latino → English → original") and their **subtitles** (with Bazarr). The quality profile
+  can be changed from the chat.
+- **Cancel a request** within 3 days, with confirmation.
+- Optional: **Bazarr** (tells you when the subtitles you chose arrive),
+  **qBittorrent** (episodes download in order), **TVmaze** (data about each season).
+- The bot speaks English and Spanish.
 
-> El bot no descarga nada por su cuenta: le pide a Radarr/Sonarr, que usan tus
-> indexadores y tu cliente de descargas. Qué se descarga y de dónde es responsabilidad
-> de quien lo instala.
+> The bot doesn't download anything itself: it asks Radarr/Sonarr, which use your
+> indexers and your download client. What is downloaded, and from where, is the
+> responsibility of whoever installs it.
 
 ---
 
-## Qué necesitas
+## What you need
 
-1. **Radarr y/o Sonarr funcionando**: con al menos un indexador (directo o con
-   Prowlarr), un cliente de descargas y una carpeta raíz. Si desde la web de Radarr
-   puedes buscar y descargar una película, el bot va a funcionar.
-2. **Docker** con el plugin `docker compose` en la máquina donde va a correr el bot
-   (puede ser la misma que Radarr/Sonarr).
-3. Una cuenta de **Telegram**.
+1. **Radarr and/or Sonarr up and running**: with at least one indexer (directly or through
+   Prowlarr), a download client and a root folder. If you can search for and download a
+   movie from Radarr's web interface, the bot will work.
+2. **Docker** with the `docker compose` plugin on the machine where the bot will run
+   (it can be the same one as Radarr/Sonarr).
+3. A **Telegram** account.
 
-Tiempo estimado: 15 minutos (con lo anterior ya funcionando).
+Estimated time: 15 minutes (with the above already working).
 
-### El setup esperado
+### The expected setup
 
-viciarr es solo la parte de Telegram. Todo lo demás tiene que estar armado antes:
+viciarr is only the Telegram part. Everything else has to be in place first:
 
 ```
-Telegram ──▶ viciarr ──▶ Radarr / Sonarr ──▶ Prowlarr (indexadores) ── busca la versión
+Telegram ──▶ viciarr ──▶ Radarr / Sonarr ──▶ Prowlarr (indexers) ── finds the release
                               │
-                              └──▶ qBittorrent ── la descarga
+                              └──▶ qBittorrent ── downloads it
                               │
-                              └──▶ mueve el archivo a la biblioteca ──▶ Jellyfin / Plex / Emby
+                              └──▶ moves the file to the library ──▶ Jellyfin / Plex / Emby
                                                          │
-                                                Bazarr ──┘ (subtítulos, opcional)
+                                                Bazarr ──┘ (subtitles, optional)
 ```
 
-- **Radarr** (películas) y **Sonarr** (series) deciden qué versión bajar según el perfil
-  de calidad, se la pasan al cliente de descargas y, cuando termina, la mueven a la
-  carpeta de la biblioteca.
-- **Indexadores**: de dónde salen las versiones. Lo más cómodo es **Prowlarr**, que los
-  carga una vez y los sincroniza con Radarr y Sonarr.
-- **Cliente de descargas**: configurado en Radarr y en Sonarr (Settings → Download
-  Clients). Cualquiera que soporten sirve; el orden de episodios del bot es solo para
-  qBittorrent.
-- **Carpeta raíz** en Radarr y Sonarr (Settings → Media Management), la misma que lee
-  tu servidor de medios.
+- **Radarr** (movies) and **Sonarr** (series) decide which release to download based on the
+  quality profile, hand it to the download client and, when it finishes, move it to the
+  library folder.
+- **Indexers**: where releases come from. The easiest option is **Prowlarr**, where you add
+  them once and it syncs them with Radarr and Sonarr.
+- **Download client**: configured in Radarr and in Sonarr (Settings → Download Clients).
+  Any client they support works; the bot's episode ordering is only for qBittorrent.
+- **Root folder** in Radarr and Sonarr (Settings → Media Management), the same one your
+  media server reads.
 
-Si todavía no tienes esto, la [wiki de Servarr](https://wiki.servarr.com/) explica cómo
-instalar cada app, y las [guías de TRaSH](https://trash-guides.info/) explican cómo
-organizar carpetas y perfiles.
+If you don't have this yet, the [Servarr wiki](https://wiki.servarr.com/) explains how to
+install each app, and the [TRaSH guides](https://trash-guides.info/) explain how to
+organize folders and profiles.
 
-**Con qué está probado**: todo en Docker con las imágenes de
-[linuxserver.io](https://www.linuxserver.io/), en la misma red de Docker que viciarr:
-Radarr 7.0, Sonarr 4.0, Prowlarr, qBittorrent 5.3 y Bazarr 1.6, con Jellyfin como
-servidor de medios. Versiones más viejas de Radarr/Sonarr no están probadas; la
-elección de idioma de audio necesita formatos personalizados (Radarr 4+, Sonarr 4+).
-Tampoco está probado con Plex, Emby ni otros clientes de descargas (el bot no les
-habla directamente, así que deberían funcionar).
+**What it is tested with**: everything in Docker with the
+[linuxserver.io](https://www.linuxserver.io/) images, on the same Docker network as viciarr:
+Radarr 7.0, Sonarr 4.0, Prowlarr, qBittorrent 5.3 and Bazarr 1.6, with Jellyfin as the
+media server. Older versions of Radarr/Sonarr are not tested; choosing the audio language
+needs custom formats (Radarr 4+, Sonarr 4+). It is also not tested with Plex, Emby or
+other download clients (the bot doesn't talk to them directly, so they should work).
 
 ---
 
-## Instalación paso a paso
+## Step-by-step installation
 
-### 1. Crea el bot en Telegram
+### 1. Create the bot in Telegram
 
-1. En Telegram, abre [@BotFather](https://t.me/BotFather) y envía `/newbot`.
-2. Elige un nombre (el que se ve, por ejemplo "Películas de casa") y un usuario que
-   termine en `bot` (por ejemplo `pelis_de_casa_bot`).
-3. BotFather te responde con un **token** parecido a
-   `1234567890:AAH...`. Cópialo: es la contraseña del bot. **No lo compartas** (si se
-   filtra, en BotFather usa `/revoke` para generar otro).
+1. In Telegram, open [@BotFather](https://t.me/BotFather) and send `/newbot`.
+2. Choose a name (the one people see, for example "Home movies") and a username ending in
+   `bot` (for example `our_home_movies_bot`).
+3. BotFather replies with a **token** that looks like `1234567890:AAH...`. Copy it: it is
+   the bot's password. **Don't share it** (if it leaks, use `/revoke` in BotFather to
+   generate a new one).
 
-### 2. Consigue las API keys
+### 2. Get the API keys
 
 - **Radarr**: Settings → General → Security → **API Key**.
 - **Sonarr**: Settings → General → Security → **API Key**.
-- (Opcional) **Bazarr**: Settings → General → Security → **API Key**.
+- (Optional) **Bazarr**: Settings → General → Security → **API Key**.
 
-Puedes usar solo Radarr (solo películas) o solo Sonarr (solo series).
+You can use only Radarr (just movies) or only Sonarr (just series).
 
-### 3. Crea la carpeta y los archivos
+### 3. Create the folder and the files
 
-En la máquina donde va a correr el bot:
+On the machine where the bot will run:
 
 ```bash
 mkdir -p ~/viciarr && cd ~/viciarr
@@ -104,156 +105,156 @@ curl -fsSL https://raw.githubusercontent.com/FranMartiarena/viciarr/main/.env.ex
 chmod 600 .env
 ```
 
-`chmod 600` hace que solo tu usuario pueda leer `.env`, porque guarda el token y las
+`chmod 600` makes `.env` readable only by your user, because it holds the token and the
 API keys.
 
-### 4. Completa `.env`
+### 4. Fill in `.env`
 
-Abre `.env` con cualquier editor (`nano .env`) y completa como mínimo:
+Open `.env` with any editor (`nano .env`) and fill in at least:
 
 ```ini
-TELEGRAM_TOKEN=1234567890:AAH...      # el token del paso 1
-RADARR_API_KEY=...                    # paso 2
-SONARR_API_KEY=...                    # paso 2
+TELEGRAM_TOKEN=1234567890:AAH...      # the token from step 1
+RADARR_API_KEY=...                    # step 2
+SONARR_API_KEY=...                    # step 2
 ```
 
-Deja `TELEGRAM_GROUP_ID` y `ALLOWED_USERS` vacíos por ahora: los completas en el paso 6.
+Leave `TELEGRAM_GROUP_ID` and `ALLOWED_USERS` empty for now: you fill them in at step 6.
 
-**Las direcciones de Radarr/Sonarr** (`RADARR_URL`, `SONARR_URL`) dependen de dónde corren:
+**The Radarr/Sonarr addresses** (`RADARR_URL`, `SONARR_URL`) depend on where they run:
 
-| Dónde corren Radarr/Sonarr | Qué poner |
+| Where Radarr/Sonarr run | What to put |
 |---|---|
-| En Docker, en esta misma máquina | Une viciarr a su red (ver abajo) y usa `http://radarr:7878` y `http://sonarr:8989` (el nombre del contenedor). |
-| Instalados sin Docker en esta máquina, u otra máquina de tu red | La IP de esa máquina: `http://192.168.1.50:7878`. No uses `localhost`: dentro del contenedor, `localhost` es el propio contenedor. |
+| In Docker, on this same machine | Join viciarr to their network (see below) and use `http://radarr:7878` and `http://sonarr:8989` (the container name). |
+| Installed without Docker on this machine, or on another machine in your network | That machine's IP: `http://192.168.1.50:7878`. Don't use `localhost`: inside the container, `localhost` is the container itself. |
 
-Para **unir viciarr a la red de tus contenedores**:
+To **join viciarr to your containers' network**:
 
 ```bash
 docker network ls
 ```
 
-Busca la red de tu stack de Radarr/Sonarr (suele llamarse `carpeta_default`, por
-ejemplo `arr_default`). En `docker-compose.yml` descomenta las líneas de `networks` y
-pon ese nombre en `name:`.
+Find the network of your Radarr/Sonarr stack (usually called `folder_default`, for example
+`arr_default`). In `docker-compose.yml`, uncomment the `networks` lines and put that name
+in `name:`.
 
-### 5. Arranca el bot
+### 5. Start the bot
 
 ```bash
 docker compose up -d
 docker compose logs -f
 ```
 
-En el log tiene que aparecer `viciarr started` y un aviso de **setup mode**: todavía
-nadie tiene permiso para usarlo; solo responde `/id`. Sal del log con `Ctrl+C` (el bot
-sigue corriendo).
+The log should show `viciarr started` and a **setup mode** warning: nobody is allowed to
+use it yet; it only answers `/id`. Leave the log with `Ctrl+C` (the bot keeps running).
 
-### 6. Decide quién puede usarlo
+### 6. Decide who can use it
 
-Hay dos formas, y puedes usar las dos a la vez:
+There are two ways, and you can use both at once:
 
-- **Un grupo**: todos los miembros del grupo pueden usar el bot en el grupo y por
-  privado. Agrega el bot al grupo (en el grupo: Agregar miembros → busca el usuario del
-  bot) y envía `/id` en el grupo. El bot responde el **id del chat** (un número negativo,
-  como `-1001234567890`): ponlo en `TELEGRAM_GROUP_ID`.
-- **Personas sueltas**: cada una le abre un chat privado al bot, toca **Iniciar** y
-  envía `/id`. Pon esos números en `ALLOWED_USERS`, separados por comas:
+- **A group**: every member of the group can use the bot in the group and in private. Add
+  the bot to the group (in the group: Add members → search for the bot's username) and
+  send `/id` in the group. The bot replies with the **chat id** (a negative number, like
+  `-1001234567890`): put it in `TELEGRAM_GROUP_ID`.
+- **Individual people**: each one opens a private chat with the bot, taps **Start** and
+  sends `/id`. Put those numbers in `ALLOWED_USERS`, separated by commas:
   `ALLOWED_USERS=11111111,22222222`.
 
-Después reinicia el bot para que lea los cambios:
+Then restart the bot so it reads the changes:
 
 ```bash
 docker compose up -d --force-recreate
 ```
 
-### 7. Pruébalo
+### 7. Try it
 
-Envía `/peli heat` (en el grupo o por privado). Deberías ver los pósters numerados.
-Elige una y toca **⬇️ Descargar**. En la web de Radarr la película aparece agregada y
-buscando. `/ayuda` muestra todo lo que hace el bot.
-
----
-
-## Configuración desde el chat: `/config`
-
-Cualquiera que pueda usar el bot puede cambiar estos ajustes. El bot dice quién cambió qué.
-
-**Para todos**
-- **Perfil de calidad** de películas y de series: cualquiera de los perfiles de
-  Radarr/Sonarr. Manda sobre `QUALITY_PROFILE`.
-- **Avisar todo** (si hay grupo): también avisa en el grupo lo que no se pidió con el
-  bot (por ejemplo, algo agregado desde la web de Radarr). Viene apagado.
-
-**De cada persona** (se cambian por privado; desde el grupo, el botón "Mi audio y
-subtítulos" te los manda al privado). Se usan en lo que pida esa persona; si dos personas
-piden lo mismo, vale lo del último pedido.
-- **Audio**: "Original" (por defecto) es el idioma en que se filmó, que es lo que traen
-  casi todas las versiones. Tocando idiomas armas un orden (por ejemplo, latino →
-  inglés): se descarga el primero de la lista que haya, aunque pese más, y si no hay
-  ninguno, el original. Los idiomas que aparecen salen de `AUDIO_LANGUAGES`.
-  Ojo: muchas versiones no dicen su idioma en el nombre, así que a veces se descarga
-  el original aunque exista otra.
-- **Subtítulos** (con Bazarr): "Lo que diga Bazarr" (por defecto: el bot no toca nada),
-  "Sin subtítulos", o un idioma de `SUBS_LANGUAGES`. Si eliges un idioma, el bot te
-  avisa cuando llegan.
-
-### Qué crea el bot en tus apps
-
-Para que puedas reconocerlo y borrarlo si dejas de usarlo:
-
-- **Radarr/Sonarr**, solo cuando alguien elige idiomas de audio: un formato
-  personalizado por idioma (`viciarr: audio Spanish (Latino)`, …) y una copia de tu
-  perfil de calidad por cada orden de idiomas (`HD-1080p · audio Latino>Inglés`).
-  En Radarr, la copia queda con idioma "Any", porque con "Original" rechaza las
-  versiones en otro idioma. Tus perfiles no se modifican; la copia se rehace en cada
-  pedido para seguir los cambios de tu perfil.
-- **Bazarr**, solo cuando alguien elige un idioma de subtítulos que no tiene perfil: un
-  perfil de idiomas `viciarr <código>`. El idioma tiene que estar habilitado en
-  Bazarr → Settings → Languages.
+Send `/movie heat` (in the group or in private). You should see the numbered posters. Pick
+one and tap **⬇️ Download**. In Radarr's web interface the movie shows up as added and
+searching. `/help` shows everything the bot does.
 
 ---
 
-## Opcionales
+## Settings from the chat: `/config`
 
-### Bazarr (subtítulos)
-Completa `BAZARR_URL` y `BAZARR_API_KEY`. Bazarr tiene que estar conectado a
-Radarr/Sonarr. En `SUBS_LANGUAGES` van los idiomas que se pueden elegir en `/config`,
-con los códigos de Bazarr (`es`, `en`, `pt`…). Con `es+ea`, el perfil busca español de
-España y latino juntos.
+Anyone who can use the bot can change these settings. The bot says who changed what.
 
-### qBittorrent (episodios en orden)
-Si una serie se descarga en desorden, el bot reordena la cola para que vaya E01, E02…
-Completa `QBITTORRENT_URL`, `QBITTORRENT_USER` y `QBITTORRENT_PASS`, y activa en
-qBittorrent: Opciones → BitTorrent → **Cola de torrents** (*Torrent Queueing*).
+**For everyone**
+- **Quality profile** for movies and for series: any of the Radarr/Sonarr profiles.
+  Overrides `QUALITY_PROFILE`.
+- **Announce everything** (if there is a group): also announces in the group what was not
+  requested with the bot (for example, something added from Radarr's web interface). Off
+  by default.
+
+**For each person** (changed in private; from the group, the "My audio and subtitles"
+button sends them to you in private). They are used for what that person requests; if two
+people request the same thing, the latest request wins.
+- **Audio**: "Original" (the default) is the language it was filmed in, which is what
+  almost all releases have. Tap languages to build an order (for example, Latino →
+  English): the first one available is downloaded, even if it is larger, and if there is
+  none, the original. The languages shown come from `AUDIO_LANGUAGES`.
+  Note: many releases don't state their language in the name, so sometimes the original is
+  downloaded even if another one exists.
+- **Subtitles** (with Bazarr): "Bazarr's default" (the default: the bot doesn't touch
+  anything), "No subtitles", or a language from `SUBS_LANGUAGES`. If you choose a language,
+  the bot tells you when they arrive.
+
+### What the bot creates in your apps
+
+So you can recognize it and delete it if you stop using the bot:
+
+- **Radarr/Sonarr**, only when someone chooses audio languages: one custom format per
+  language (`viciarr: audio Spanish (Latino)`, …) and a copy of your quality profile for
+  each order of languages (`HD-1080p · audio Latino>English`). In Radarr, the copy has its
+  language set to "Any", because "Original" rejects releases in other languages. Your
+  profiles are not modified; the copy is rebuilt on every request to follow the changes in
+  your profile.
+- **Bazarr**, only when someone chooses a subtitle language that has no profile: a language
+  profile `viciarr <code>`. The language has to be enabled in Bazarr → Settings →
+  Languages.
+
+---
+
+## Optional extras
+
+### Bazarr (subtitles)
+Fill in `BAZARR_URL` and `BAZARR_API_KEY`. Bazarr has to be connected to Radarr/Sonarr.
+`SUBS_LANGUAGES` holds the languages that can be chosen in `/config`, with Bazarr's codes
+(`es`, `en`, `pt`…). With `es+ea`, the profile looks for both European and Latin American
+Spanish.
+
+### qBittorrent (episodes in order)
+If a series downloads out of order, the bot reorders the queue so it goes E01, E02…
+Fill in `QBITTORRENT_URL`, `QBITTORRENT_USER` and `QBITTORRENT_PASS`, and enable in
+qBittorrent: Options → BitTorrent → **Torrent Queueing**.
 
 ### TVmaze
-Datos de cada temporada (episodios, fechas, resumen) al elegir una serie. Viene
-prendido, no necesita clave. Para apagarlo: `TVMAZE=false`.
+Data about each season (episodes, dates, summary) when choosing a series. On by default,
+no key needed. To turn it off: `TVMAZE=false`.
 
 ---
 
-## Todas las variables
+## All the variables
 
-| Variable | Obligatoria | Para qué |
+| Variable | Required | What for |
 |---|---|---|
-| `TELEGRAM_TOKEN` | sí | Token de @BotFather. |
-| `TELEGRAM_GROUP_ID` | una de las dos | Grupo cuyos miembros pueden usar el bot. |
-| `ALLOWED_USERS` | una de las dos | Ids de personas (separados por comas) que pueden usarlo por privado. |
-| `LANGUAGE` | no (`es`) | Idioma del bot (un archivo de `locales/`). |
-| `RADARR_URL` / `RADARR_API_KEY` | una app al menos | Radarr (películas). |
-| `SONARR_URL` / `SONARR_API_KEY` | una app al menos | Sonarr (series). |
-| `QUALITY_PROFILE` | no | Perfil de calidad (nombre exacto). Vacío = el primero. `/config` manda sobre esto. |
-| `RADARR_ROOT` / `SONARR_ROOT` | no | Carpeta raíz. Vacío = la primera de cada app. |
-| `NOTIFY_ALL` | no (`false`) | Avisar en el grupo lo que no se pidió con el bot. `/config` manda sobre esto. |
-| `AUDIO_LANGUAGES` | no | Idiomas de audio para `/config`, con los nombres de Radarr/Sonarr (`Spanish (Latino),Spanish,English`). |
-| `BAZARR_URL` / `BAZARR_API_KEY` | no | Subtítulos. |
-| `SUBS_LANGUAGES` | no (`es,en`) | Idiomas de subtítulos para `/config` (códigos de Bazarr). |
-| `QBITTORRENT_URL` / `_USER` / `_PASS` | no | Ordenar la cola de episodios. |
-| `TVMAZE` | no (`true`) | Datos de temporadas desde TVmaze. |
-| `DATA_DIR` | no (`/data`) | Dónde guarda su estado (en Docker, el volumen `viciarr-data`). |
+| `TELEGRAM_TOKEN` | yes | Token from @BotFather. |
+| `TELEGRAM_GROUP_ID` | one of the two | Group whose members can use the bot. |
+| `ALLOWED_USERS` | one of the two | Ids of people (separated by commas) who can use it in private. |
+| `LANGUAGE` | no (`es`) | Bot language: `en` or `es` (a file in `locales/`). `.env.example` sets it to `en`; if the variable is missing, the bot speaks Spanish. Commands work in both languages either way. |
+| `RADARR_URL` / `RADARR_API_KEY` | at least one app | Radarr (movies). |
+| `SONARR_URL` / `SONARR_API_KEY` | at least one app | Sonarr (series). |
+| `QUALITY_PROFILE` | no | Quality profile (exact name). Empty = the first one. `/config` overrides it. |
+| `RADARR_ROOT` / `SONARR_ROOT` | no | Root folder. Empty = the first one in each app. |
+| `NOTIFY_ALL` | no (`false`) | Announce in the group what was not requested with the bot. `/config` overrides it. |
+| `AUDIO_LANGUAGES` | no | Audio languages for `/config`, with the Radarr/Sonarr names (`Spanish (Latino),Spanish,English`). |
+| `BAZARR_URL` / `BAZARR_API_KEY` | no | Subtitles. |
+| `SUBS_LANGUAGES` | no (`es,en`) | Subtitle languages for `/config` (Bazarr codes). |
+| `QBITTORRENT_URL` / `_USER` / `_PASS` | no | Order the episode queue. |
+| `TVMAZE` | no (`true`) | Season data from TVmaze. |
+| `DATA_DIR` | no (`/data`) | Where it keeps its state (in Docker, the `viciarr-data` volume). |
 
 ---
 
-## Actualizar
+## Updating
 
 ```bash
 cd ~/viciarr
@@ -261,48 +262,50 @@ docker compose pull
 docker compose up -d
 ```
 
-Tus ajustes y preferencias quedan en el volumen `viciarr-data` y no se pierden.
+Your settings and preferences live in the `viciarr-data` volume and are not lost.
 
-## Problemas frecuentes
+## Troubleshooting
 
-- **El bot no responde nada**: mira `docker compose logs -f`. Si dice *setup mode*,
-  falta el paso 6. Si responde "Este bot es privado…", ese usuario no está en el grupo
-  ni en `ALLOWED_USERS`.
-- **"No pude buscar (ConnectError)"**: el bot no llega a Radarr/Sonarr. Revisa las
-  direcciones del paso 4. Para probar desde el contenedor:
+- **The bot doesn't answer at all**: check `docker compose logs -f`. If it says *setup
+  mode*, step 6 is missing. If it answers "This bot is private…", that user is neither in
+  the group nor in `ALLOWED_USERS`.
+- **"I couldn't search (ConnectError)"**: the bot can't reach Radarr/Sonarr. Check the
+  addresses from step 4. To test from the container:
   `docker compose exec viciarr python -c "import httpx; print(httpx.get('http://radarr:7878/ping').text)"`.
-- **401 Unauthorized** en el log: la API key está mal copiada.
-- **En el grupo no aparecen los comandos al escribir `/`**: cierra y vuelve a abrir el
-  chat; Telegram tarda en actualizar el menú.
-- **"Primero ábreme un chat privado"**: Telegram no deja que un bot le escriba a alguien
-  que nunca le abrió el privado. Busca el bot, toca **Iniciar** y vuelve a intentarlo.
-- **No llegan los avisos por privado**: si la persona bloqueó al bot, el aviso se pierde
-  (queda en el log). Lo pedido por privado nunca se anuncia en el grupo.
-- **Se descargó en el idioma original aunque elegí otro**: no había ninguna versión
-  marcada con ese idioma. Radarr/Sonarr la tomarán si aparece después solo si el
-  perfil permite mejoras (*upgrades*).
+- **401 Unauthorized** in the log: the API key was copied wrong.
+- **The commands don't show up in the group when typing `/`**: close and reopen the chat;
+  Telegram takes a while to update the menu.
+- **The bot speaks Spanish**: set `LANGUAGE=en` in `.env` and run
+  `docker compose up -d --force-recreate`.
+- **"First open a private chat with me"**: Telegram doesn't let a bot write to someone who
+  never opened a private chat with it. Find the bot, tap **Start** and try again.
+- **Private notices don't arrive**: if the person blocked the bot, the notice is lost (it
+  stays in the log). Private requests are never announced in the group.
+- **It downloaded in the original language even though I chose another**: there was no
+  release marked with that language. If one appears later, Radarr/Sonarr will only take it
+  if the profile allows upgrades.
 
-## Privacidad
+## Privacy
 
-El bot guarda en `state.json` (volumen `viciarr-data`) tus ajustes, las preferencias de cada persona (por su
-id de Telegram) y a qué chat avisar de cada pedido. No manda datos a ningún servicio
-aparte de Telegram, tus Radarr/Sonarr/Bazarr/qBittorrent y, si está prendido, TVmaze
-(solo el id de la serie).
+The bot stores in `state.json` (`viciarr-data` volume) your settings, each person's
+preferences (by their Telegram id) and which chat to notify about each request. It doesn't
+send data to any service other than Telegram, your Radarr/Sonarr/Bazarr/qBittorrent and, if
+enabled, TVmaze (only the series id).
 
-## Desarrollo
+## Development
 
 ```bash
 git clone https://github.com/FranMartiarena/viciarr && cd viciarr
 python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-cp .env.example .env    # complétalo; DATA_DIR=./data para correrlo fuera de Docker
+cp .env.example .env    # fill it in; DATA_DIR=./data to run it outside Docker
 set -a && . ./.env && set +a && DATA_DIR=./data python -m viciarr
 ```
 
-- Código en `viciarr/`; los textos, en `locales/<idioma>.json`. Para traducir, copia
-  `locales/es.json` a tu idioma, traduce los valores (no las claves) y usa
-  `LANGUAGE=<idioma>`. Las claves que falten se toman del español.
-- Las decisiones de diseño están en [DECISIONES.md](DECISIONES.md).
+- The code is in `viciarr/`; the texts, in `locales/<language>.json`. To translate, copy
+  `locales/en.json` to your language, translate the values (not the keys) and use
+  `LANGUAGE=<language>`. Missing keys are taken from Spanish.
+- The design decisions are in [DECISIONES.md](DECISIONES.md) (in Spanish).
 
-## Licencia
+## License
 
 [GPL-3.0](LICENSE).
